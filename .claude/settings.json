@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx vite *)",
+      "Bash(curl -s -o /dev/null -w \"preview %{http_code}\\\\n\" --max-time 5 http://localhost:4173/lifestyle/cafe-dining/cotti-coffee-souq-waqif/)",
+      "Bash(git fetch *)",
+      "Bash(grep -v 'More from\\\\|grid gap-5\\\\|moreFromStories\\(category, story\\).map\\\\|group flex h-full\\\\|EditPhoto src={next')",
+      "Bash(node -e \"const s=require\\('fs'\\).readFileSync\\('src/data/edit-categories.ts','utf8'\\).split\\(/\\\\r?\\\\n/\\);s.forEach\\(\\(l,i\\)=>{if\\(/[\\\\u2013\\\\u2014]/.test\\(l\\)\\)console.log\\('DASH',i+1\\)}\\)\")",
+      "Bash(npx tsc *)"
+    ],
+    "additionalDirectories": [
+      "c:\\Users\\jonna\\OneDrive\\Desktop\\Joo Project\\Miss_Joo_Writes\\src\\data"
+    ]
+  }
+}
