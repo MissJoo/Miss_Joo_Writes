@@ -5,7 +5,7 @@
 //   "https://www.instagram.com/p/ABC123/" or "https://www.tiktok.com/@missjooo98/video/123...".
 //   Until then, "View on Instagram/TikTok" opens your profile instead.
 // - Image: save the photo as the exact file named in `image` inside public/assets/feed/
-//   (e.g. public/assets/feed/qatar-days.webp). A portrait 4:5 photo works best.
+//   (e.g. public/assets/feed/qatar-days.webp). A portrait 3:4 photo shows in full.
 //   Until the file exists, the card shows the quote on the plain card background.
 // Then save and push; the homepage rebuilds itself.
 

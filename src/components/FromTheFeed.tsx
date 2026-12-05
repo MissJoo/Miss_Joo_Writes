@@ -47,13 +47,13 @@ const FromTheFeed = () => {
                       src={item.image}
                       alt=""
                       width={600}
-                      height={400}
+                      height={800}
                       loading="lazy"
                       decoding="async"
-                      className="aspect-[3/2] w-full object-cover"
+                      className="aspect-[3/4] w-full object-cover"
                     />
                   ) : (
-                    <div className="aspect-[3/2] flex items-center justify-center bg-journal-bg-secondary">
+                    <div className="aspect-[3/4] flex items-center justify-center bg-journal-bg-secondary">
                       <span className="font-sans text-[10px] font-medium uppercase tracking-[0.3em] text-journal-muted">Photo coming soon</span>
                     </div>
                   )}
