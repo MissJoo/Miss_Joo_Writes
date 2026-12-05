@@ -39,19 +39,19 @@ export const feed: FeedItem[] = [
     image: "/assets/feed/qatar-days.webp",
   },
   {
-    platform: "tiktok",
-    quote: "If you are the only one fighting for it, you are not fighting for love anymore.",
-    essay: "fighting-vs-forcing-love",
-    essayTitle: "Fighting for Love or Forcing It",
-    postUrl: POST_URL_PLACEHOLDER,
-    image: "/assets/feed/fighting-for-love.webp",
-  },
-  {
     platform: "instagram",
     quote: "I used to believe that replaying everything made me wise. Mostly, it made me tired.",
     essay: "overthinking-vs-thinking-deeply",
     essayTitle: "Overthinking Is Not the Same as Thinking Deeply",
     postUrl: POST_URL_PLACEHOLDER,
     image: "/assets/feed/overthinking.webp",
+  },
+  {
+    platform: "tiktok",
+    quote: "If you are the only one fighting for it, you are not fighting for love anymore.",
+    essay: "fighting-vs-forcing-love",
+    essayTitle: "Fighting for Love or Forcing It",
+    postUrl: POST_URL_PLACEHOLDER,
+    image: "/assets/feed/fighting-for-love.webp",
   },
 ];
