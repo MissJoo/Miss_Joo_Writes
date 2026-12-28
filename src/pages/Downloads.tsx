@@ -19,6 +19,13 @@ interface Journal {
 // Newest first
 const journals: Journal[] = [
     {
+        month: "December",
+        title: "Grace & Rising",
+        theme: "Rising",
+        desc: "For the woman closing the year and ready to rise. A space to stop living inside the hard seasons, claim your wins without apology, and set goals for 2027 that never cost you who you are.",
+        file: "/downloads/notes-on-becoming-december.pdf",
+    },
+    {
         month: "November",
         title: "Clarity & Curiosity",
         theme: "Curious",
