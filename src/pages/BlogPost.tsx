@@ -7,7 +7,7 @@ import ReadingProgress from "@/components/blog/ReadingProgress";
 import PauseHere from "@/components/blog/PauseHere";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import NotFound from "@/pages/NotFound";
-import { CHAPTER_MARK, PAUSE_MARK, getNextPost, getPost, isMarker, readingTime } from "@/data/posts";
+import { CHAPTER_MARK, PAUSE_MARK, getNextPost, getPost, getReadNext, isMarker, readingTime } from "@/data/posts";
 import { continueWithFeeling } from "@/data/moods";
 import { getPillar, topicLabel } from "@/data/pillars";
 import { canonicalUrl } from "@/lib/seo";
@@ -18,10 +18,10 @@ const CONTINUE_BOX = "<!-- continue -->";
 const LETTER_BOX = "<!-- letter -->";
 
 const keepReadingCard =
-  "group block rounded-xl border border-journal-border bg-journal-card p-5 md:p-6 hover:border-journal-champagne/60 transition-colors duration-300";
-const keepReadingLabel = "block text-[10px] tracking-[0.25em] uppercase text-journal-muted font-sans font-medium";
-const keepReadingTitle = "mt-2 font-serif text-xl md:text-2xl leading-snug text-journal-text group-hover:text-journal-gold transition-colors duration-300";
-const keepReadingNote = "mt-1 font-sans text-xs font-light text-journal-text-secondary";
+  "group block rounded-xl border border-journal-border border-t-2 border-t-journal-champagne bg-journal-card p-6 md:p-7 hover:border-journal-champagne transition-colors duration-300";
+const keepReadingLabel = "block text-xs tracking-[0.2em] uppercase text-journal-gold font-sans font-semibold";
+const keepReadingTitle = "mt-3 font-serif text-2xl leading-snug text-journal-text group-hover:text-journal-gold transition-colors duration-300";
+const keepReadingNote = "mt-3 font-sans text-sm text-journal-text-secondary";
 
 const BlogPost = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -35,6 +35,7 @@ const BlogPost = () => {
   const nextPost = getNextPost(post);
   const feeling = continueWithFeeling(post.slug, nextPost.slug);
   const feelingPost = feeling && getPost(feeling.slug);
+  const readNext = getReadNext(post, feelingPost ? [feelingPost.slug] : []);
   const pillar = getPillar(post.pillar);
   const shareUrl = canonicalUrl(`/blog/${post.slug}`);
 
@@ -251,28 +252,35 @@ const BlogPost = () => {
         </section>
       )}
 
+      <div className="hb-dark">
       {/* Keep reading */}
-      <section aria-labelledby="keep-reading-title" className="pb-16 bg-journal-bg">
+      <section aria-labelledby="keep-reading-title" className="py-16 md:py-20 bg-journal-bg">
         <div className="container mx-auto px-6 lg:px-12">
           <div className="mx-auto max-w-5xl">
-            <h2 id="keep-reading-title" className="mb-4 text-[10px] tracking-[0.3em] uppercase text-journal-gold font-sans font-medium">
+            <h2 id="keep-reading-title" className="mb-6 text-xs tracking-[0.3em] uppercase text-journal-gold font-sans font-semibold">
               Keep reading
             </h2>
-            <div className="grid gap-4 md:grid-cols-2">
-              <Link to={`/blog/${nextPost.slug}`} className={keepReadingCard}>
-                <span className={keepReadingLabel}>{topicLabel(nextPost.pillar)}</span>
-                <h3 className={keepReadingTitle}>{nextPost.title}</h3>
-                <p className={keepReadingNote}>{readingTime(nextPost)} →</p>
-              </Link>
-              <Link to="/the-suitcase" className={keepReadingCard}>
-                <span className={keepReadingLabel}>The Suitcase</span>
-                <h3 className={keepReadingTitle}>Open your own suitcase</h3>
-                <p className={keepReadingNote}>An interactive reflection, about 3 min →</p>
-              </Link>
-            </div>
+            <ol className="border-t border-journal-border">
+              {readNext.map((p, i) => (
+                <li key={p.slug} className="border-b border-journal-border">
+                  <Link to={`/blog/${p.slug}`} className="group flex items-baseline gap-5 md:gap-8 py-6">
+                    <span aria-hidden="true" style={{ fontFamily: "var(--font-serif)" }} className="italic text-2xl md:text-3xl text-journal-champagne w-8 shrink-0">{["I", "II", "III"][i]}</span>
+                    <div className="flex-1">
+                      <span className="block text-xs tracking-[0.2em] uppercase text-journal-gold font-sans font-semibold">{topicLabel(p.pillar)}</span>
+                      <h3 className="mt-2 font-serif text-2xl md:text-3xl leading-snug text-journal-text group-hover:text-journal-gold transition-colors duration-300">{p.title}</h3>
+                    </div>
+                    <span className="hidden md:block font-sans text-sm text-journal-text-secondary shrink-0">{readingTime(p)} →</span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+            <Link to="/the-suitcase" className="group mt-8 inline-block font-sans text-sm text-journal-text-secondary">
+              Or open <span style={{ fontFamily: "var(--font-serif)" }} className="italic text-lg text-journal-gold">The Suitcase</span>, an interactive reflection, about 3 min →
+            </Link>
           </div>
         </div>
       </section>
+      </div>
     </Layout>
   );
 };

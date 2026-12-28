@@ -1807,6 +1807,7 @@ const allPosts: Post[] = [
     excerpt: "What the black coffee rule means, why we sweeten our boundaries so we don't seem difficult, and how to let your life be exactly as it is.",
     date: "June 09, 2026",
     datePublished: "2026-06-09",
+    pillar: "womanhood",
     dateModified: "2026-11-23",
     quote: "I'm learning to take my life black. Simple, strong, and exactly as it is. No additions required.",
     hook: "What happens when you stop watering yourself down?",
@@ -2176,6 +2177,7 @@ const allPosts: Post[] = [
     excerpt: "Why joy can feel like something we must earn, how guilt turns rest into laziness, and the practice of letting yourself enjoy things freely.",
     date: "April 7, 2026",
     datePublished: "2026-04-07",
+    pillar: "psychology",
     dateModified: "2026-11-23",
     hook: "Joy doesn't need to be earned.",
     cliffhanger: "I've done that for longer than I'd like to admit. Enjoyed something and…",
@@ -2742,6 +2744,7 @@ const allPosts: Post[] = [
     excerpt: "Why a new year doesn't need a list of resolutions, what it means to close a chapter with gratitude, and how to begin with space instead of pressure.",
     date: "December 31, 2025",
     datePublished: "2025-12-31",
+    pillar: "psychology",
     dateModified: "2026-11-23",
     hook: "2025 taught me how to survive. 2026 feels like learning how to live again.",
     cliffhanger: "Tonight, I'm not spending New Year's Eve alone…",
@@ -2827,6 +2830,7 @@ const allPosts: Post[] = [
     excerpt: "Why we fill every quiet moment, what silence brings up when you live far from home, and how five minutes of quiet can help you hear yourself.",
     date: "December 28, 2025",
     datePublished: "2025-12-28",
+    pillar: "life-in-qatar",
     dateModified: "2026-11-23",
     hook: "When was the last time you were quiet long enough to hear what you really think?",
     cliffhanger: "In silence, the thoughts I'd been avoiding finally had room to…",
@@ -3007,6 +3011,7 @@ const allPosts: Post[] = [
     excerpt: "Why we treat ordinary days as hallways between the big ones, what contentment really feels like, and how to let a quiet day be enough.",
     date: "December 10, 2025",
     datePublished: "2025-12-10",
+    pillar: "psychology",
     dateModified: "2026-10-18",
     hook: "What if most of a good life is made of Tuesdays?",
     cliffhanger: "I didn't check my emails straight away. I didn't open the news. I just…",
@@ -3206,6 +3211,25 @@ export const getRelatedPosts = (post: Post, count = 2) => {
   const samePillar = post.pillar ? others.filter((p) => p.pillar === post.pillar) : [];
   const rest = others.filter((p) => !samePillar.includes(p));
   return [...samePillar, ...rest].slice(0, count);
+};
+
+/**
+ * Three essays for the end of a post: the next older and the next newer one on the same topic, then the
+ * essay from another topic published closest in time. Linking both directions, and across topics, means
+ * every essay is linked from several others rather than from a single neighbour.
+ */
+export const getReadNext = (post: Post, exclude: string[] = []) => {
+  const skip = new Set([post.slug, ...exclude]);
+  const picks: Post[] = [];
+  const add = (p?: Post) => { if (p && !skip.has(p.slug) && !picks.includes(p)) picks.push(p); };
+  const sameTopic = post.pillar ? posts.filter((p) => p.pillar === post.pillar) : [];
+  const at = sameTopic.indexOf(post);
+  if (at >= 0) { add(sameTopic[at + 1] ?? sameTopic[0]); add(sameTopic[at - 1] ?? sameTopic[sameTopic.length - 1]); }
+  const time = (p: Post) => new Date(p.datePublished).getTime();
+  const others = posts.filter((p) => p.pillar !== post.pillar).sort((a, b) => Math.abs(time(a) - time(post)) - Math.abs(time(b) - time(post)));
+  for (const p of others) { if (picks.length >= 3) break; add(p); }
+  for (const p of sameTopic) { if (picks.length >= 3) break; add(p); }
+  return picks.slice(0, 3);
 };
 
 /**
