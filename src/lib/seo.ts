@@ -178,7 +178,8 @@ export const getPageMeta = (rawPathname: string): PageMeta => {
   if (postMatch) {
     const post = getPost(postMatch[1]);
     if (!post) return NOT_FOUND_META;
-    const image = absolute(post.image ?? DEFAULT_IMAGE);
+    const ogImage = `/og/${post.slug}.jpg`;
+    const image = absolute(post.image ?? (publicFileExists(ogImage) ? ogImage : DEFAULT_IMAGE));
     return {
       title: `${post.title} | Miss Joo`,
       description: post.excerpt,
@@ -357,8 +358,8 @@ export const renderHeadTags = (meta: PageMeta) => {
     tag("property", "og:description", meta.description),
     tag("property", "og:url", meta.canonical),
     tag("property", "og:image", meta.image),
-    meta.image.endsWith(DEFAULT_IMAGE) ? tag("property", "og:image:width", "1200") : "",
-    meta.image.endsWith(DEFAULT_IMAGE) ? tag("property", "og:image:height", "630") : "",
+    meta.image.endsWith(DEFAULT_IMAGE) || meta.image.includes("/og/") ? tag("property", "og:image:width", "1200") : "",
+    meta.image.endsWith(DEFAULT_IMAGE) || meta.image.includes("/og/") ? tag("property", "og:image:height", "630") : "",
     tag("property", "og:locale", "en_US"),
     meta.publishedTime ? tag("property", "article:published_time", meta.publishedTime) : "",
     meta.modifiedTime ? tag("property", "article:modified_time", meta.modifiedTime) : "",
