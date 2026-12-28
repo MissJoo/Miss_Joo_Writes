@@ -63,7 +63,7 @@ const essaysByFeeling: Record<string, string[]> = {
   "Starting over": ["september-feels-like-a-second-new-year", "growing-through-change", "what-i-am-choosing-now", "enter-bigger-rooms-before-i-feel-ready", "new-beginnings", "disappointment-doesnt-mean-i-chose-wrong", "books-that-changed-how-i-think", "curiosity-the-trait-im-working-on"],
   "Looking for peace": ["art-of-letting-go", "embrace-quiet-moments", "fighting-vs-forcing-love", "what-peace-looks-like", "enjoy-without-guilt", "overthinking-vs-thinking-deeply", "social-media-without-the-pressure", "stories-about-other-people"],
   "Far from home": ["the-armor-i-built", "letters-never-sent", "things-i-never-expected-to-miss", "qatar-days-filipina", "random-tuesday", "friendships-that-grew-up-with-me", "what-my-mother-taught-me-about-love", "what-living-abroad-taught-me-about-money"],
-  "Feeling like too much": ["parts-of-myself-i-changed-to-fit-in", "my-standards-are-finally-mine", "the-black-coffee-rule", "choose-myself", "accept-a-compliment", "what-i-wear-changes-how-i-show-up", "celebrating-other-womens-wins", "opinions-actually-mine", "integrity-when-it-costs-me", "disagree-without-losing-yourself", "kind-is-not-the-same-as-nice"],
+  "Feeling like too much": ["parts-of-myself-i-changed-to-fit-in", "my-standards-are-finally-mine", "table-for-one", "choose-myself", "accept-a-compliment", "what-i-wear-changes-how-i-show-up", "celebrating-other-womens-wins", "opinions-actually-mine", "integrity-when-it-costs-me", "disagree-without-losing-yourself", "kind-is-not-the-same-as-nice"],
   "Wondering who will stay": ["love-is-not-proven-on-easy-days", "fighting-vs-forcing-love", "how-to-apologize", "easy-to-talk-to", "people-who-believed-in-me"],
 };
 
