@@ -351,6 +351,13 @@ export const QuizLine = () => (
   </div>
 );
 
+/** A plain text link that opens the quiz */
+export const QuizLink = ({ className }: { className?: string }) => (
+  <Popup title="Which letter are you?" label="Which letter are you? Take the quiz" triggerClassName={className}>
+    <Quiz />
+  </Popup>
+);
+
 /** A link that opens "Send a postcard" */
 export const PostcardPopup = ({ children, className }: { children: ReactNode; className?: string }) => (
   <Popup title="Send a postcard" label={children} triggerClassName={className}>

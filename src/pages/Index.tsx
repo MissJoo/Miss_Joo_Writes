@@ -3,11 +3,10 @@ import { Button } from "@/components/ui/button";
 import Layout from "@/components/layout/Layout";
 import "@/components/home/home-burgundy.css";
 import "@/styles/type-preview.css";
-import FromTheFeed from "@/components/FromTheFeed";
 import ReadByMood from "@/components/ReadByMood";
 import NewsletterSignup from "@/components/NewsletterSignup";
-import { PostcardPopup, QuizLine } from "@/components/home/QuizAndPostcard";
-import { SuitcaseHomeTeaser, homeSection, homeText } from "@/components/suitcase/SuitcaseTeasers";
+import { PostcardPopup, QuizLink } from "@/components/home/QuizAndPostcard";
+import { homeSection, homeText } from "@/components/suitcase/SuitcaseTeasers";
 import { posts, readingTime } from "@/data/posts";
 import { moodPortrait } from "@/data/moods";
 import { publicFileExists } from "@/lib/publicFiles";
@@ -67,12 +66,19 @@ const Index = () => {
 
       <div className="hb-light">
         <ReadByMood />
-      </div>
-
-      <div className="hb-dark">
-        <SuitcaseHomeTeaser>
-          <QuizLine />
-        </SuitcaseHomeTeaser>
+        {/* The Suitcase and the quiz, as one quiet line instead of a full section */}
+        <div className="bg-journal-bg pb-10 md:pb-14">
+        <div className="container mx-auto -mt-2 px-6 md:-mt-4 lg:px-12">
+          <p className="mx-auto flex max-w-6xl flex-col gap-2 font-sans text-sm font-light text-journal-text-secondary md:flex-row md:items-center md:gap-3">
+            <span>Not sure where to start?</span>
+            <Link to="/the-suitcase" className="text-journal-gold underline underline-offset-4 hover:text-journal-text">
+              Open The Suitcase
+            </Link>
+            <span aria-hidden="true" className="hidden text-journal-muted md:inline">·</span>
+            <QuizLink className="text-left text-journal-gold underline underline-offset-4 hover:text-journal-text" />
+          </p>
+        </div>
+        </div>
       </div>
 
       <div className="hb-light">
@@ -132,6 +138,8 @@ const Index = () => {
           <div className="container mx-auto px-6 lg:px-12">
             <NewsletterSignup
               source="homepage"
+              eyebrow="The Letter · Free journal"
+              title="A free journal every month, and every new essay first."
               split
               className="hb-letter-box max-w-5xl"
               extra={
@@ -146,60 +154,13 @@ const Index = () => {
               }
               description={
                 <>
-                  <span className="md:hidden">One letter when a new essay is ready, plus a welcome letter with a free postcard.</span>
+                  <span className="md:hidden">This month's reflection journal, one letter when a new essay is ready, and a free postcard.</span>
+                  <span className="hidden md:block">This month's reflection journal, free to print</span>
                   <span className="hidden md:block">One letter when a new essay is ready</span>
-                  <span className="hidden md:block">A welcome letter with a free postcard</span>
                   <span className="hidden md:block">Leave any time, no hard feelings</span>
                 </>
               }
             />
-          </div>
-        </section>
-      </div>
-
-      <div className="hb-light">
-        <FromTheFeed />
-      </div>
-
-      {/* This Week's Letter (the envelope) is hidden for now. To show it again, put <WeeklyLetter /> back here
-          and its import back at the top: import WeeklyLetter from "@/components/home/WeeklyLetter"; */}
-
-      <div className="hb-dark">
-        {/* The Edit Section: text above, photo filling the width below */}
-        <section aria-labelledby="the-edit-title" className={homeSection}>
-          <div className="container mx-auto px-6 lg:px-12">
-            {/* The box is always dark (the photo's wall colour), so these colours stay the same in light mode */}
-            <div className="mx-auto max-w-6xl overflow-hidden rounded-xl border border-journal-champagne/50" style={{ backgroundColor: "#3B0A14" }}>
-              <div className="space-y-5 px-6 py-10 text-center md:py-12">
-                <span className="text-[10px] tracking-[0.35em] uppercase text-[#ddb56c] font-sans font-medium block">
-                  Beauty · Places · Little Finds
-                </span>
-                <h2 id="the-edit-title" className="font-serif text-2xl md:text-3.5xl text-[#f3e9dc]">
-                  The Edit
-                </h2>
-                <div className="w-12 h-px bg-journal-champagne/40 mx-auto"></div>
-                <p className={`text-[#d9c7b3] font-light text-sm md:text-base ${homeText}`}>
-                  A considered collection of places, discoveries and little things that make everyday life feel more beautiful.
-                </p>
-                <div className="pt-2">
-                  <Link
-                    to="/lifestyle"
-                    className="inline-flex h-11 items-center rounded-full bg-gold px-8 text-[11px] uppercase tracking-widest text-espresso hover:bg-gold-hover transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-journal-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-journal-bg"
-                  >
-                    Explore The Edit
-                  </Link>
-                </div>
-              </div>
-              <img
-                src="/assets/home/hero-still-life.webp"
-                alt="A burgundy personal journal on a book of reflections, beside a lit candle and deep red flowers"
-                width={1536}
-                height={1024}
-                loading="lazy"
-                decoding="async"
-                className="block aspect-[3/2] w-full object-cover object-bottom md:aspect-[21/9]"
-              />
-            </div>
           </div>
         </section>
       </div>
@@ -238,7 +199,7 @@ const Index = () => {
                   {[
                     ["28M+", "Views on my top 3 reels"],
                     ["48K+", "Readers on Instagram"],
-                    ["120+", "Essays published"],
+                    ["60+", "Essays published"],
                   ].map(([value, label]) => (
                     <li key={label}>
                       <strong className="block font-serif text-3xl md:text-4xl font-normal leading-none text-journal-gold">{value}</strong>
