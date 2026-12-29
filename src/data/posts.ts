@@ -226,6 +226,7 @@ const allPosts: Post[] = [
   },
   {
     slug: "i-have-grieved-enough",
+    seoDescription: "Why staying in sadness can start to feel safe, what behavioural activation says about acting first, and how to put grief down without forgetting.",
     title: "I Have Grieved Enough. Now I Want to Live.",
     excerpt: "Why staying in sadness can start to feel safe, what behavioural activation says about acting before you feel ready, and how to put grief down without forgetting.",
     date: "December 4, 2026",
@@ -467,6 +468,7 @@ const allPosts: Post[] = [
   },
   {
     slug: "speak-to-myself-with-kindness",
+    seoTitle: "Learning to Speak to Myself the Way I Speak to Those I Love",
     title: "I Am Learning to Speak to Myself the Way I Speak to the People I Love",
     excerpt: "What self-compassion really is, why being hard on yourself doesn't make you stronger, and how to speak to yourself like someone you love.",
     date: "October 30, 2026",
@@ -1807,6 +1809,7 @@ const allPosts: Post[] = [
   },
   {
     slug: "table-for-one",
+    seoDescription: "Why eating alone in public feels like an announcement, what research says about the fear of being seen alone, and how a table for one became a favourite.",
     previousSlugs: ["the-black-coffee-rule"],
     title: "Table for One: What I Learned Eating Alone in Doha",
     excerpt: "Why eating alone in public can feel like an announcement, what research shows about the fear of being seen alone, and how a table for one became one of my favourite places.",
@@ -2256,6 +2259,7 @@ const allPosts: Post[] = [
   },
   {
     slug: "learning-from-people-who-know-more",
+    seoDescription: "Why being around more skilled people can feel threatening, how to learn from them without envy, and why being gentle with yourself helps you grow.",
     previousSlugs: ["stopped-waiting"],
     title: "Learning From People Who Know More Than Me",
     excerpt: "Why being around more skilled people can feel threatening, how to learn from them without envy or competition, and why being gentle with yourself helps you grow.",

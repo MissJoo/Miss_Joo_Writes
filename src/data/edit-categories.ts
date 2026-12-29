@@ -87,8 +87,8 @@ export const editCategories: EditCategory[] = [
       readTime: "6 min read",
       datePublished: "2026-11-27",
       imageAlt: "Luxe Organix Whip Cleanser, Balea Hyaluron Serum, Purito Panthenol Cream, SUNDANCE SPF 50+, Luxe Organix Retinol + Bakuchiol and Skinoren Cream on a marble vanity in warm light",
-      seoTitle: "The Beauty Rituals I Keep Coming Back To: My 6-Month Skincare Routine | Miss Joo Writes",
-      seoDescription: "The simple six-product skincare routine I've used for over six months in Doha: a vitamin C cleanser, hyaluronic serum, azelaic acid, panthenol cream, SPF 50+ and a gentle retinol.",
+      seoTitle: "My 6-Month Skincare Routine in Doha",
+      seoDescription: "My six-product skincare routine after six months in Doha: vitamin C cleanser, hyaluronic serum, azelaic acid, panthenol cream, SPF 50+ and gentle retinol.",
       opening: "A little consistency goes a long way.",
       body: [
         "Over the years, I've learned that beauty doesn't have to be complicated. It's not about having a long list of products or following every trend. For me, it's about finding a few rituals that work, staying consistent and being intentional with what I use.",
