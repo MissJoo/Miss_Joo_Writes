@@ -11,7 +11,7 @@ const ssrDir = path.join(projectRoot, "dist-ssr");
 
 process.env.NODE_ENV = "production";
 
-const { render, headFor, notFoundHead, getPrerenderRoutes, getRedirects, getSitemapRoutes, SITE_URL, LAUNCH_MS } = await import(
+const { render, headFor, notFoundHead, getPrerenderRoutes, getRedirects, getSitemapRoutes, SITE_URL, LAUNCH_MS, posts, pillars } = await import(
   pathToFileURL(path.join(ssrDir, "entry-server.js")).href
 );
 
@@ -79,6 +79,60 @@ ${getSitemapRoutes()
 </urlset>
 `;
 await writeFile(path.join(distDir, "sitemap.xml"), sitemap);
+
+// RSS feed of the latest essays, for feed readers and AI search tools
+const xml = (text = "") => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const essayUrl = (post) => `${SITE_URL}/blog/${post.slug}/`;
+const feedItems = [...posts]
+  .sort((a, b) => b.datePublished.localeCompare(a.datePublished))
+  .slice(0, 30)
+  .map(
+    (post) => `    <item>
+      <title>${xml(post.title)}</title>
+      <link>${essayUrl(post)}</link>
+      <guid isPermaLink="true">${essayUrl(post)}</guid>
+      <pubDate>${new Date(`${post.datePublished}T08:00:00+03:00`).toUTCString()}</pubDate>
+      <description>${xml(post.excerpt)}</description>
+    </item>`,
+  )
+  .join("\n");
+await writeFile(
+  path.join(distDir, "feed.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Miss Joo Writes</title>
+    <link>${SITE_URL}/</link>
+    <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Personal essays on womanhood, psychology and growth, and building a life far from home in Qatar.</description>
+    <language>en</language>
+${feedItems}
+  </channel>
+</rss>
+`,
+);
+
+// llms.txt: a plain map of the site for AI assistants (https://llmstxt.org)
+const byPillar = pillars
+  .map((pillar) => {
+    const list = posts.filter((post) => post.pillar === pillar.slug);
+    if (!list.length) return "";
+    return `## ${pillar.name}\n\n${list.map((post) => `- [${post.title}](${essayUrl(post)}): ${post.excerpt}`).join("\n")}\n`;
+  })
+  .filter(Boolean)
+  .join("\n");
+await writeFile(
+  path.join(distDir, "llms.txt"),
+  `# Miss Joo Writes
+
+> Personal essays by Miss Joo, a writer based in Doha, Qatar, on womanhood, psychology and self-growth, career, love and relationships, and building a life far from home. Each essay pairs a lived experience with established psychology, and research is named in the text.
+
+- [About Miss Joo](${SITE_URL}/about/)
+- [All essays](${SITE_URL}/blog/)
+- [Free monthly reflection journals](${SITE_URL}/downloads/)
+
+${byPillar}`,
+);
 
 await rm(ssrDir, { recursive: true, force: true });
 

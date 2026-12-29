@@ -6,6 +6,10 @@ export interface Post {
   previousSlugs?: string[];
   title: string;
   excerpt: string;
+  /** Shorter title for Google, when the essay title is over 60 characters */
+  seoTitle?: string;
+  /** Search description, when the excerpt is over 160 characters */
+  seoDescription?: string;
   /** Display date, e.g. "August 4, 2026" */
   date: string;
   /** ISO publish date (YYYY-MM-DD) */

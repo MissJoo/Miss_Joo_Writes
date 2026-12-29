@@ -45,7 +45,7 @@ const FromTheFeed = () => {
                   {hasImage ? (
                     <img
                       src={item.image}
-                      alt=""
+                      alt={`Photo from the essay ${item.essayTitle}`}
                       width={600}
                       height={800}
                       loading="lazy"

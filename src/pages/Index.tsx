@@ -52,7 +52,7 @@ const Index = () => {
               {publicFileExists(HERO_PHOTO) ? (
                 <img
                   src={HERO_PHOTO}
-                  alt=""
+                  alt="A burgundy personal journal on a book of reflections, beside a lit candle and deep red flowers"
                   width={1200}
                   height={900}
                   {...{ fetchpriority: "high" }}
@@ -192,7 +192,7 @@ const Index = () => {
               </div>
               <img
                 src="/assets/home/hero-still-life.webp"
-                alt=""
+                alt="A burgundy personal journal on a book of reflections, beside a lit candle and deep red flowers"
                 width={1536}
                 height={1024}
                 loading="lazy"

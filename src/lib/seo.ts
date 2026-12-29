@@ -56,6 +56,20 @@ const publisher = {
   logo: { "@type": "ImageObject", url: absolute("/miss-joo-favicon.png"), width: 512, height: 512 },
 };
 
+/** Google cuts titles at about 60 characters, so the site name is added only when it still fits. */
+const withSiteName = (title: string, suffix = " | Miss Joo") => (title.length + suffix.length <= 60 ? `${title}${suffix}` : title);
+
+const breadcrumbs = (items: { name: string; path: string }[]) => ({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: items.map((item, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: item.name,
+    item: canonicalUrl(item.path),
+  })),
+});
+
 const postJsonLd = (post: Post, canonical: string, image: string) => ({
   "@context": "https://schema.org",
   "@type": "BlogPosting",
@@ -181,14 +195,21 @@ export const getPageMeta = (rawPathname: string): PageMeta => {
     const ogImage = `/og/${post.slug}.jpg`;
     const image = absolute(post.image ?? (publicFileExists(ogImage) ? ogImage : DEFAULT_IMAGE));
     return {
-      title: `${post.title} | Miss Joo`,
-      description: post.excerpt,
+      title: post.seoTitle ?? withSiteName(post.title),
+      description: post.seoDescription ?? post.excerpt,
       canonical,
       image,
       type: "article",
       publishedTime: post.datePublished,
       modifiedTime: post.dateModified ?? post.datePublished,
-      jsonLd: [postJsonLd(post, canonical, image)],
+      jsonLd: [
+        postJsonLd(post, canonical, image),
+        breadcrumbs([
+          { name: "Home", path: "/" },
+          ...(getPillar(post.pillar) ? [{ name: getPillar(post.pillar).name, path: `/${post.pillar}` }] : [{ name: "The Journal", path: "/blog" }]),
+          { name: post.title, path: `/blog/${post.slug}` },
+        ]),
+      ],
     };
   }
 
@@ -233,7 +254,7 @@ export const getPageMeta = (rawPathname: string): PageMeta => {
     const description = story.seoDescription ?? story.intro ?? `${story.title}, from ${category.name} in The Edit by Miss Joo.`;
     const image = absolute(publicFileExists(story.image) ? story.image : category.image.src);
     return {
-      title: story.seoTitle ?? `${story.title} | ${category.name} | Miss Joo`,
+      title: withSiteName(story.seoTitle?.replace(/ \| Miss Joo Writes$/, "") ?? story.title),
       description,
       canonical,
       image,
@@ -258,6 +279,12 @@ export const getPageMeta = (rawPathname: string): PageMeta => {
               articleSection: category.name,
               inLanguage: "en",
             },
+            breadcrumbs([
+              { name: "Home", path: "/" },
+              { name: "The Curated Edit", path: "/lifestyle" },
+              { name: category.name, path: `/lifestyle/${category.slug}` },
+              { name: story.title, path: `/lifestyle/${category.slug}/${story.slug}` },
+            ]),
           ]
         : [],
     };
@@ -352,6 +379,7 @@ export const renderHeadTags = (meta: PageMeta) => {
     tag("name", "description", meta.description),
     meta.noindex ? tag("name", "robots", "noindex, follow") : "",
     `<link rel="canonical" href="${escapeAttr(meta.canonical)}" data-seo>`,
+    `<link rel="alternate" type="application/rss+xml" title="Miss Joo: new essays" href="${SITE_URL}/feed.xml" data-seo>`,
     tag("property", "og:type", meta.type),
     tag("property", "og:site_name", SITE_NAME),
     tag("property", "og:title", meta.title),
