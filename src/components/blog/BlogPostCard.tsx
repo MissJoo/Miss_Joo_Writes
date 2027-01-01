@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/components/SiteLink";
 import { cn } from "@/lib/utils";
 import { topicLabel, type PillarSlug } from "@/data/pillars";
 

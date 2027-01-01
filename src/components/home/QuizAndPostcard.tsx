@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { Link } from "react-router-dom";
+import { Link } from "@/components/SiteLink";
 import { ChevronDown, Instagram, Link2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";

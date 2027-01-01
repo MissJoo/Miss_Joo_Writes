@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/components/SiteLink";
 import { moods } from "@/data/moods";
 import { getPost, readingTime } from "@/data/posts";
 import { cn } from "@/lib/utils";

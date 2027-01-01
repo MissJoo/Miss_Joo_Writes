@@ -1,5 +1,5 @@
 import Layout from "@/components/layout/Layout";
-import { Link } from "react-router-dom";
+import { Link } from "@/components/SiteLink";
 import { editCategories } from "@/data/edit-categories";
 
 const Lifestyle = () => {

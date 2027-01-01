@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/components/SiteLink";
 
 /** "THE EDIT / CATEGORY" path at the top of The Edit's category and story pages. Each part links back. */
 const EditPath = ({ parts }: { parts: { label: string; to: string }[] }) => (

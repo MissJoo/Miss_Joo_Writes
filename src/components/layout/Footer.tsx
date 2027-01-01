@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/components/SiteLink";
 import { pillars } from "@/data/pillars";
 
 type FooterLink = { label: string; to?: string; href?: string };

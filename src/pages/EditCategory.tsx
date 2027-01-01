@@ -1,4 +1,5 @@
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
+import { Link } from "@/components/SiteLink";
 import Layout from "@/components/layout/Layout";
 import NotFound from "@/pages/NotFound";
 import EditPath from "@/components/edit/EditPath";

@@ -1,5 +1,6 @@
 import { useRef } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams } from "react-router-dom";
+import { Link } from "@/components/SiteLink";
 import Layout from "@/components/layout/Layout";
 import { ArrowLeft } from "lucide-react";
 import ShareButtons from "@/components/blog/ShareButtons";

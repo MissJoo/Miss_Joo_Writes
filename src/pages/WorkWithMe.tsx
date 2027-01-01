@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/components/SiteLink";
 import Layout from "@/components/layout/Layout";
 import { CONTACT_EMAIL, composeEmail } from "@/lib/email";
 

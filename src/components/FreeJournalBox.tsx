@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/components/SiteLink";
 import EmailSignupForm from "@/components/forms/EmailSignupForm";
 import { homeBoxNarrow, homeBoxSize, homeBoxStyle, homeText } from "@/components/suitcase/SuitcaseTeasers";
 

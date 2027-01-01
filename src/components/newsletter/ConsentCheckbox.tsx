@@ -1,5 +1,5 @@
 import { forwardRef, type InputHTMLAttributes } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/components/SiteLink";
 import { cn } from "@/lib/utils";
 
 export const CONSENT_REQUIRED = "Please tick the box to agree to the Terms and Privacy Policy.";

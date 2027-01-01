@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/components/SiteLink";
 import * as Dialog from "@radix-ui/react-dialog";
 import { fill, suitcase, type SuitcaseIcon, type SuitcaseResult } from "@/data/suitcase";
 import { getPost } from "@/data/posts";

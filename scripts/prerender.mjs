@@ -53,7 +53,6 @@ for (const { from, to } of redirects) {
   <meta charset="UTF-8" />
   <title>Redirecting…</title>
   <link rel="canonical" href="${to}" />
-  <meta name="robots" content="noindex" />
   <meta http-equiv="refresh" content="0; url=${to}" />
   <script>location.replace(${JSON.stringify(to)} + location.hash);</script>
 </head>

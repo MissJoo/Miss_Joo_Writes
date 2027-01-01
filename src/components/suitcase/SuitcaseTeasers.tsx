@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/components/SiteLink";
 import { fill, suitcase } from "@/data/suitcase";
 import { launchLabels, useSuitcaseLaunch } from "@/lib/launch";
 import { ClosedSuitcase } from "./SuitcaseIcons";

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/components/SiteLink";
 import Layout from "@/components/layout/Layout";
 import PostcardCard, { readPostcardLink } from "@/components/home/PostcardCard";
 import { postcard } from "@/data/quiz";

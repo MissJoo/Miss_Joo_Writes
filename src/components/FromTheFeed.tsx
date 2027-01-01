@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/components/SiteLink";
 import { feed, POST_URL_PLACEHOLDER, PROFILE_URLS } from "@/data/feed";
 import { getPost } from "@/data/posts";
 import { publicFileExists } from "@/lib/publicFiles";

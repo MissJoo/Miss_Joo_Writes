@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/components/SiteLink";
 import { weeklyLetter } from "@/data/weekly-letter";
 import { getPost } from "@/data/posts";
 import { homeBoxNarrow, homeBoxSize, homeBoxStyle, homeSection } from "@/components/suitcase/SuitcaseTeasers";
